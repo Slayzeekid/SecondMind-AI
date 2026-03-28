@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SecondMind AI</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 { color: #38bdf8; }
+
+    textarea {
+      width: 70%;
+      height: 120px;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      width: 70%;
+      text-align: left;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🧠 SecondMind</h1>
+<p>Your personal decision-thinking assistant</p>
+
+<textarea id="input" placeholder="Describe your decision..."></textarea><br>
+
+<button onclick="analyze()">Analyze</button>
+
+<div id="result"></div>
+
+<script>
+function analyze() {
+  const input = document.getElementById("input").value.trim();
+
+  if (input === "") {
+    document.getElementById("result").innerHTML =
+      `<div class="box">Please enter a decision to analyze.</div>`;
+    return;
+  }
+
+  const perspectives = [
+    "Think about this from a long-term vs short-term perspective.",
+    "Consider what happens if things go wrong.",
+    "Look at this decision from an outside observer’s point of view.",
+    "What would you advise a friend in the same situation?",
+    "Are you choosing comfort or growth?",
+    "Is this driven by fear, pressure, or genuine interest?"
+  ];
+
+  const biases = [
+    "You may be influenced by emotions rather than logic.",
+    "There could be a bias towards immediate reward.",
+    "Fear of missing out (FOMO) might be affecting your choice.",
+    "You might be avoiding risk rather than evaluating it.",
+    "External expectations could be shaping your decision."
+  ];
+
+  const suggestions = [
+    "Break the decision into smaller steps before committing.",
+    "List pros and cons and assign weight to each.",
+    "Try a low-risk version of this decision first.",
+    "Give yourself time before finalizing.",
+    "Discuss with someone experienced in this area."
+  ];
+
+  function randomPick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  const output = `
+  <b>🔍 Your Decision:</b><br>
+  "${input}"<br><br>
+
+  <b>🧠 Perspective:</b><br>
+  ${randomPick(perspectives)}<br><br>
+
+  <b>⚠️ Possible Bias:</b><br>
+  ${randomPick(biases)}<br><br>
+
+  <b>🔁 Second-Order Thinking:</b><br>
+  This decision may have indirect consequences that appear later, not immediately.<br><br>
+
+  <b>⚖️ Trade-off:</b><br>
+  Every choice involves sacrifice — identify what you gain vs what you give up.<br><br>
+
+  <b>💡 Suggestion:</b><br>
+  ${randomPick(suggestions)}
+  `;
+
+  document.getElementById("result").innerHTML =
+    `<div class="box">${output}</div>`;
+}
+</script>
+
+</body>
+</html>
